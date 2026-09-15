@@ -1,0 +1,64 @@
+#compdef git-each
+#autoload
+
+_git_each_formats() {
+  local -a formats
+  formats=(
+    '%c:relative repository path'
+    '%C:absolute repository path'
+    '%s:command exit status'
+    '%o:standard output'
+    '%e:standard error'
+    '%S:run next instruction only on success'
+    '%F:run next instruction only on failure'
+    '%O:run next instruction only when stdout is non-empty'
+    '%E:run next instruction only when stderr is non-empty'
+    '%n:newline'
+    '%(:literal ('
+    '%):literal )'
+    '%%:literal %'
+  )
+
+  _describe -t formats 'format code' formats
+}
+
+_git_each_command() {
+  if (( ${words[(I)-s]} || ${words[(I)--system]} )); then
+    if (( ${#line} == 0 )); then
+      _path_commands
+    else
+      _normal
+    fi
+    return
+  fi
+
+  if (( ${#line} == 0 )); then
+    if (( $+functions[_git_commands] )); then
+      _git_commands
+    else
+      _path_commands
+    fi
+  else
+    _normal
+  fi
+}
+
+_git-each() {
+  local curcontext="$curcontext" state line
+  typeset -A opt_args
+
+  _arguments -C -S \
+    '(-h --help)'{-h,--help}'[show help information]' \
+    '(-V --version)'{-V,--version}'[show version information]' \
+    '(-d --directory)'{-d,--directory}'[search for git repositories under DIR]:directory:_files -/' \
+    '(-s --system)'{-s,--system}'[run COMMAND as a system command instead of a git command]' \
+    '(-D --discover)'{-D,--discover}'[discover and print repositories without running a command]' \
+    '(-j --jobs)'{-j,--jobs}'[number of worker threads]:jobs:' \
+    '(-f --format)'{-f,--format}'[report format]:format:_git_each_formats' \
+    '(-F --file)'{-F,--file}'[execute SCRIPT instead of a command]:script file:_files' \
+    '(-I --interpreter)'{-I,--interpreter}'[interpreter used to run SCRIPT]:interpreter:_path_commands' \
+    '--[treat all following arguments as COMMAND]:command:_git_each_command' \
+    '*::command:_git_each_command'
+}
+
+_git-each "$@"
