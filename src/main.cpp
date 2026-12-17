@@ -30,6 +30,11 @@ int main(int argc, char *argv[]) {
       return 0;
     }
 
+    if (cli.version) {
+      std::cout << "git-each " << GIT_EACH_VERSION << '\n';
+      return 0;
+    }
+
     if (!cli.validate()) {
       return 1;
     }

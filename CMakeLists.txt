@@ -13,6 +13,7 @@ find_package(PkgConfig REQUIRED)
 
 file(GLOB EXEC_SRC "src/*.cpp")
 add_executable(git-each ${EXEC_SRC})
+target_compile_definitions(git-each PRIVATE GIT_EACH_VERSION="${PROJECT_VERSION}")
 add_compile_options(-Wall -Wextra -Wpedantic -Werror)
 include_directories(src/)
 
