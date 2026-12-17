@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 project(git-each
   LANGUAGES CXX
-  VERSION 1.2.0
+  VERSION 1.2.1
   DESCRIPTION "broadcast git commands"
 )
 
