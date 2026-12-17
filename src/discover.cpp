@@ -28,12 +28,13 @@ void discover(path_t path, std::function<void(std::filesystem::path)> action) {
 
 bool is_repo(path_t path) {
   for (const auto &ent : std::filesystem::directory_iterator(path)) {
-    if (!ent.is_directory()) {
+    if (ent.path().filename() != ".git") {
       continue;
     }
 
-    if (ent.path().filename() == ".git")
+    if (ent.is_directory() || ent.is_regular_file()) {
       return true;
+    }
   }
 
   return false;
